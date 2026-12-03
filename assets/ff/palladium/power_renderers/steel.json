@@ -1,3 +1,9 @@
 {
-  "screen_layout": "ff:power/steel"
+    "screen_layout": "ff:power/steel",
+    "render_layers": {
+        "ff:steel_body": {
+            "type": "palladium:ability_enabled",
+            "ability": "ff:steel#steel_body"
+        }
+    }
 }

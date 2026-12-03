@@ -1,0 +1,7 @@
+{
+    "name": "QuirkName",
+    "icon": "ff:textures/icons/quirkicon.png",
+    "persistent_data": true,
+    "abilities": {
+    }
+}

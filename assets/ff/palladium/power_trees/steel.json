@@ -1,1 +1,22 @@
-{}
+{
+    "grid_size": 50,
+    "auto_connect": true,
+    "nodes": {
+        "quirk_info": [0.0, 0.0],
+        "steel_body": [-1.75, 0.0],
+        "steel_rush": [0.0, 1.75],
+        "rush_launchup": [0.0, 0.0],
+        "rush_perspective": [0.0, 0.0],
+        "strong_punch": [1.75, 0.0],
+        "punch": [0.0, 0.0],
+        "block": [0.0, -1.75],
+        "block_normal": [0.0, 0.0],
+        "block_360": [0.0, 0.0],
+        "passives": [0.0, 0.0],
+        "gui_steelbody": [0.0, -1.75],
+        "gui_steelrush": [1.75, 0.0],
+        "gui_strongpunch": [0.0, 1.75],
+        "gui_block": [-1.75, 0.0]
+    },
+    "connections": []
+}

@@ -2,9 +2,10 @@
     "grid_size": 50,
     "auto_connect": true,
     "nodes": {
-        "leaf_throw": [0.0, 1.0],
-        "leaf_shields": [-1.0, 1.0],
-        "shield_particles": [0.0, 0.0]
+        "leaf_throw": [0.75, 1.0],
+        "leaf_shields": [-2.75, 1.0],
+        "shield_particles": [0.0, 0.0],
+        "quirk_info": [-1.0, 1.0]
     },
     "connections": []
 }

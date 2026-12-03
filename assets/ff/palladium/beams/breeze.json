@@ -1,0 +1,16 @@
+{
+    "body_part": "right_arm",
+    "offset": [
+        0,
+        -11,
+        0
+    ],
+    "renderer": {
+        "type": "palladium:flat_textured",
+        "texture": "ff:textures/beams/breeze.png",
+        "texture_size": 8
+    },
+    "type": "palladium:flat_textured",
+    "texture": "ff:textures/beams/breeze.png",
+    "texture_size": 8
+}

@@ -1,29 +1,92 @@
 {
-    "width": 300,
-    "height": 256,
-    "background": {
-        "type": "palladium:sprite",
-        "sprite": "palladium:background/modal_with_header"
-    },
-    "padding": 7,
-    "widgets": [
+    "type": "palladium:multi_column",
+    "gap": 0,
+    "layouts": [
         {
-            "type": "palladium:power_name",
-            "properties": {
-                "alignment": "top_left"
-            }
+            "width": 100,
+            "height": 200,
+            "padding": 0,
+            "widgets": [
+                {
+                    "type": "yha:power_dashboard",
+                    "power": "ff:leafipulation",
+                    "theme": {
+                        "background": "#e8e2ed",
+                        "border": "#493b58",
+                        "accent": "#8653a6",
+                        "warning": "#8653a6",
+                        "text": "#34293f",
+                        "muted": "#706579"
+                    },
+                    "warning_bars": [],
+                    "bar_descriptions": {},
+                    "properties": {
+                        "alignment": "top_center",
+                        "width": 100,
+                        "height": 200
+                    }
+                }
+            ]
         },
         {
-            "type": "palladium:power_tree",
-            "background": {
-                "type": "palladium:repeating_texture",
-                "texture": "minecraft:textures/block/lime_concrete_powder.png"
-            },
-            "properties": {
-                "alignment": "bottom_center",
-                "width": 286,
-                "height": 229
-            }
+            "width": 230,
+            "height": 200,
+            "widgets": [
+                {
+                    "type": "yha:zoomable_power_tree",
+                    "power": "ff:leafipulation",
+                    "background": {
+                        "type": "palladium:repeating_texture",
+                        "texture": "minecraft:textures/block/lime_concrete_powder.png"
+                    },
+                    "default_zoom": 0.6,
+                    "starting_position": [
+                        0,
+                        0
+                    ],
+                    "properties": {
+                        "alignment": "center",
+                        "width": 216,
+                        "height": 186
+                    }
+                },
+                {
+                    "type": "yha:loadout_view",
+                    "properties": {
+                        "alignment": "bottom_center",
+                        "y": 52,
+                        "width": 176,
+                        "height": 46
+                    }
+                }
+            ]
+        },
+        {
+            "width": 100,
+            "height": 200,
+            "widgets": [
+                {
+                    "type": "yha:quirk_factor_panel",
+                    "power": "ff:leafipulation",
+                    "theme": {
+                        "background": "#e8e2ed",
+                        "border": "#493b58",
+                        "accent": "#8653a6",
+                        "warning": "#a05278",
+                        "text": "#34293f",
+                        "muted": "#706579"
+                    },
+                    "description_lines": [
+                        "Factor Bonuses:",
+                        "TBD"
+                    ],
+                    "properties": {
+                        "alignment": "center",
+                        "width": 100,
+                        "height": 200
+                    }
+                }
+            ]
         }
     ]
 }

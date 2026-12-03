@@ -1,0 +1,9 @@
+{
+    "screen_layout": "ff:power/hardening",
+    "render_layers": {
+        "ff:harden_body": {
+            "type": "palladium:ability_enabled",
+            "ability": "ff:hardening#harden_body"
+        }
+    }
+}

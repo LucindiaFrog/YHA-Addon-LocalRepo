@@ -1,0 +1,12 @@
+{
+    "texture": {
+        "wide": {
+            "type": "palladium:static",
+            "texture": "ff:textures/overlays/steel_classic.png"
+        },
+        "slim": {
+            "type": "palladium:static",
+            "texture": "ff:textures/overlays/steel_slim.png"
+        }
+    }
+}

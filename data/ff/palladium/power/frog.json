@@ -1,11 +1,31 @@
 {
     "name": "Frog",
     "icon": "ff:textures/icons/frog.png",
+    "depends_on": "yha:quirk",
+    "screen": "ff:power/frog",
+    "yha_leveling": {
+        "xp_curve": {
+            "type": "linear",
+            "base": 100,
+            "increase": 25
+        },
+        "points_per_level": 1
+    },
     "persistent_data": true,
     "abilities": {
+        "quirk_info": {
+            "type": "palladium:dummy",
+            "properties": {
+                "title": "Frog",
+                "description": "Your quirk grants the physiology of a frog, allowing you to use abilities from all kinds of frogs.",
+                "icon": "ff:textures/icons/frog.png",
+                "hidden_in_gui": false,
+                "hidden_in_bar": true
+            }
+        },
         "fall_immune": {
             "type": "palladium:damage_immunity",
-            "damage_type": "minecraft:fall",
+            "damage_types": "minecraft:fall",
             "properties": {
                 "hidden_in_gui": true
             }
@@ -13,14 +33,33 @@
         "jump": {
             "type": "palladium:command",
             "properties": {
-                "hidden_in_gui": true
+                "hidden_in_gui": true,
+                "gui_toggle": true,
+                "icon": {
+                    "type": "palladium:item",
+                    "item": {
+                        "id": "minecraft:slime_ball"
+                    }
+                },
+                "title": {
+                    "text": "Strong Legs"
+                },
+                "description": "When on, jump much higher than normal [Can be toggled off if it's annoying or unneeded at times"
             },
             "first_tick_commands": [
                 "attribute @s minecraft:jump_strength base set 0.75"
             ],
             "last_tick_commands": [
                 "attribute @s minecraft:jump_strength base set 0.4111"
-            ]
+            ],
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "yha:gui_toggle"
+                    }
+                }
+            }
         },
         "tongue_grapple": {
             "type": "palladium:grapple",
@@ -46,14 +85,31 @@
                     "behaviour": "activation",
                     "time": 0,
                     "cooldown": 6
+                },
+                "unlocking": {
+                    "type": "palladium:ability_unlocked",
+                    "ability": "quirk_info"
                 }
-            }
+            },
+            "attach_to_entity": true,
+            "attach_to_block": true
         },
         "secrete_substance": {
             "type": "palladium:action_on_hit",
+            "direct_only": true,
+            "target_conditions": {
+                "type": "palladium:not",
+                "conditions": [
+                    {
+                        "type": "palladium:owned"
+                    }
+                ]
+            },
             "action": {
-                "type": "palladium:run_command",
-                "command": "effect give @s poison 10 0 true"
+                "type": "palladium:add_effect",
+                "effect": "minecraft:slowness",
+                "amplifier": 0,
+                "duration": 100
             },
             "properties": {
                 "list_index": 1,
@@ -61,6 +117,9 @@
                 "hidden_in_gui": false,
                 "title": {
                     "text": "Secrete Substance"
+                },
+                "description": {
+                    "text": "Secrete some substance onto your hand and hit a target to inflict them with slowness for a few seconds"
                 },
                 "icon": "ff:textures/icons/secrete.png"
             },
@@ -73,6 +132,33 @@
                     "behaviour": "activation",
                     "time": 25,
                     "cooldown": 3
+                },
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 1,
+                        "power": "ff:frog"
+                    },
+                    "conditions": {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "quirk_info"
+                    }
+                }
+            }
+        },
+        "substance": {
+            "type": "yha:body_part_glow",
+            "part": "main_arm",
+            "color": "#B1F740",
+            "intensity": 0.800000011920929,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:ability_enabled",
+                    "ability": "ff:frog#secrete_substance"
                 }
             }
         },
@@ -96,38 +182,48 @@
                     "behaviour": "activation",
                     "time": 0,
                     "cooldown": 3
+                },
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 2,
+                        "power": "ff:frog"
+                    },
+                    "conditions": {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "quirk_info"
+                    }
                 }
             }
         },
         "stick_walls": {
             "type": "palladium:wall_climbing",
             "properties": {
-                "list_index": 3,
-                "color": "white",
-                "hidden_in_gui": false,
+                "hidden_in_gui": true,
+                "hidden_in_bar": true,
                 "title": {
                     "text": "Climb"
+                },
+                "gui_toggle": true,
+                "description": {
+                    "text": "Let's you cling to walls, shifting lets you hover against wall and pressing jump while on wall makes you wall jump"
                 },
                 "icon": "ff:textures/icons/climb.png"
             },
             "state": {
                 "enabling": {
-                    "type": "palladium:key_bind",
-                    "key_bind": {
-                        "type": "palladium:ability_key"
-                    },
-                    "behaviour": "toggle",
-                    "time": 0,
-                    "cooldown": 15
+                    "type": "yha:gui_toggle"
                 }
             }
         },
         "camouflage": {
-            "type": "palladium:invisibility",
-            "opacity": 0.1,
-            "opacity_self": 0.1,
+            "type": "yha:camouflage",
+            "min_opacity": 0.15,
+            "fade_ticks": 15,
+            "mob_visibility": 0.15,
             "properties": {
-                "list_index": 4,
+                "list_index": 3,
                 "color": "white",
                 "hidden_in_gui": false,
                 "title": {
@@ -141,9 +237,30 @@
                     "key_bind": {
                         "type": "palladium:ability_key"
                     },
-                    "behaviour": "held",
+                    "behaviour": "toggle",
                     "time": 0,
-                    "cooldown": 85
+                    "cooldown": 3,
+                    "when_unavailable": "cancel",
+                    "conditions": {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:moving"
+                            }
+                        ]
+                    }
+                },
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 3,
+                        "power": "ff:frog"
+                    },
+                    "conditions": {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "quirk_info"
+                    }
                 }
             }
         }

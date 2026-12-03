@@ -1,0 +1,526 @@
+{
+    "name": "Hardening",
+    "icon": "ff:textures/icons/hardening.png",
+    "depends_on": "yha:quirk",
+    "screen": "ff:power/hardening",
+    "yha_leveling": {
+        "xp_curve": {
+            "type": "linear",
+            "base": 100,
+            "increase": 25
+        },
+        "points_per_level": 1
+    },
+    "persistent_data": true,
+    "abilities": {
+        "quirk_info": {
+            "type": "palladium:dummy",
+            "properties": {
+                "title": "Hardening",
+                "description": "Your quirk grants the ability to transform your skin to be more durable.",
+                "icon": "ff:textures/icons/hardening.png",
+                "hidden_in_gui": false,
+                "hidden_in_bar": true
+            }
+        },
+        "gui_harden": {
+            "type": "palladium:dummy",
+            "properties": {
+                "hidden_in_gui": false,
+                "title": {
+                    "text": "Harden"
+                },
+                "icon": "ff:textures/icons/hardening.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 1,
+                        "power": "ff:hardening"
+                    },
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "harden_body": {
+            "type": "palladium:attribute_modifier",
+            "modifiers": {
+                "attribute": "minecraft:armor",
+                "amount": 8,
+                "operation": "add_value"
+            },
+            "properties": {
+                "list_index": 0,
+                "color": "red",
+                "hidden_in_gui": true,
+                "title": {
+                    "text": "Harden"
+                },
+                "icon": "ff:textures/icons/hardening.png"
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:ability_key"
+                    },
+                    "behaviour": "toggle",
+                    "time": 0,
+                    "cooldown": 1
+                },
+                "unlocking": {
+                    "type": "palladium:ability_unlocked",
+                    "ability": "gui_harden"
+                }
+            }
+        },
+        "gui_redgauntlet": {
+            "type": "palladium:dummy",
+            "properties": {
+                "hidden_in_gui": false,
+                "title": {
+                    "text": "Red Gauntlet"
+                },
+                "icon": "ff:textures/icons/red_gauntlet.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "red_gauntlet": {
+            "type": "palladium:action",
+            "action": {
+                "type": "palladium:dash",
+                "velocity_modifier": 1.4
+            },
+            "properties": {
+                "list_index": 1,
+                "color": "red",
+                "hidden_in_gui": true,
+                "title": {
+                    "text": "Red Gauntlet"
+                },
+                "icon": "ff:textures/icons/red_gauntlet.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:on_ground"
+                            },
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "gui_redgauntlet"
+                            }
+                        ]
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:ability_key"
+                    },
+                    "behaviour": "activation",
+                    "time": 3,
+                    "cooldown": 50
+                }
+            }
+        },
+        "strong_punch": {
+            "type": "palladium:blast",
+            "beam_renderer": "ff:breeze",
+            "speed": 2,
+            "length": 1.35,
+            "damage": 5,
+            "max_distance": 5,
+            "set_on_fire_ticks": 0,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_last_tick",
+                        "ability": "ff:hardening#red_gauntlet"
+                    }
+                }
+            }
+        },
+        "punch": {
+            "type": "palladium:command",
+            "first_tick_commands": [
+                "swing @s mainhand"
+            ],
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_last_tick",
+                        "ability": "ff:hardening#red_gauntlet"
+                    }
+                }
+            }
+        },
+        "rush_perspective": {
+            "type": "palladium:forced_perspective",
+            "perspective": "third_person_back",
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:hardening#red_gauntlet"
+                    }
+                }
+            }
+        },
+        "gui_earthshatter": {
+            "type": "palladium:dummy",
+            "properties": {
+                "hidden_in_gui": false,
+                "title": {
+                    "text": "Earth Shatter"
+                },
+                "icon": "ff:textures/icons/red_gauntlet.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 2,
+                        "power": "ff:hardening"
+                    },
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "earth_shatter": {
+            "type": "palladium:dummy",
+            "properties": {
+                "list_index": 2,
+                "color": "red",
+                "hidden_in_gui": true,
+                "title": {
+                    "text": "Earth Shatter"
+                },
+                "icon": "ff:textures/icons/red_gauntlet.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_enabled",
+                                "ability": "ff:hardening#harden_body"
+                            },
+                            {
+                                "type": "palladium:on_ground"
+                            },
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "gui_earthshatter"
+                            }
+                        ]
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:ability_key"
+                    },
+                    "behaviour": "activation",
+                    "time": 15,
+                    "cooldown": 50
+                }
+            }
+        },
+        "slam_push": {
+            "type": "palladium:push",
+            "range": 4,
+            "mode": "horizontal",
+            "amount": 2,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_last_tick",
+                        "ability": "ff:hardening#earth_shatter"
+                    }
+                }
+            }
+        },
+        "slam_swing": {
+            "type": "palladium:command",
+            "first_tick_commands": [
+                "swing @s mainhand"
+            ],
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_last_tick",
+                        "ability": "ff:hardening#earth_shatter"
+                    }
+                }
+            }
+        },
+        "slam_dmg": {
+            "type": "palladium:area_action",
+            "first_tick_action": {
+                "type": "palladium:run_command",
+                "command": "damage @s 1 minecraft:magic by @p[limit=1,sort=nearest]"
+            },
+            "radius": 5,
+            "affect_self": false,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_last_tick",
+                        "ability": "ff:hardening#earth_shatter"
+                    }
+                }
+            }
+        },
+        "slam_visual": {
+            "type": "palladium:action",
+            "last_tick_action": {
+                "type": "palladium:run_command",
+                "command": "playsound minecraft:block.anvil.destroy player @a[distance=0..10] ~ ~ ~ 10 1.5"
+            },
+            "first_tick_action": {
+                "type": "palladium:run_command",
+                "command": "particle minecraft:dust{color:[1,1,1],scale:3} ~ ~0.2 ~ 1 0 1 1 8"
+            },
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_last_tick",
+                        "ability": "ff:hardening#earth_shatter"
+                    }
+                }
+            }
+        },
+        "attack": {
+            "type": "palladium:attribute_modifier",
+            "modifiers": {
+                "attribute": "minecraft:attack_damage",
+                "amount": 3,
+                "operation": "add_value"
+            },
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:hardening#harden_body"
+                    }
+                }
+            }
+        },
+        "block": {
+            "type": "palladium:dummy",
+            "properties": {
+                "list_index": 3,
+                "color": "red",
+                "hidden_in_gui": true,
+                "title": {
+                    "text": "Block"
+                },
+                "icon": "ff:textures/icons/harden_body.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_enabled",
+                                "ability": "ff:hardening#harden_body"
+                            },
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "gui_block"
+                            }
+                        ]
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:ability_key"
+                    },
+                    "behaviour": "held",
+                    "time": 0,
+                    "cooldown": 2
+                }
+            }
+        },
+        "block_normal": {
+            "type": "palladium:guard",
+            "disable_attacking": true,
+            "guard_threshold": 999,
+            "break_damage": 1,
+            "block_angle": 175,
+            "knockback_strength": 0.6,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:sprinting"
+                            }
+                        ]
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:hardening#block"
+                    }
+                }
+            }
+        },
+        "block_360": {
+            "type": "palladium:guard",
+            "disable_attacking": true,
+            "guard_threshold": 999,
+            "break_damage": 1,
+            "block_angle": 360,
+            "knockback_strength": 1,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:sprinting"
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:hardening#block"
+                    }
+                }
+            }
+        },
+        "passives": {
+            "type": "palladium:damage_immunity",
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:hardening#harden_body"
+                    }
+                }
+            },
+            "damage_types": [
+                "minecraft:arrow",
+                "minecraft:mob_projectile",
+                "minecraft:trident",
+                "minecraft:thrown"
+            ]
+        },
+        "gui_block": {
+            "type": "palladium:dummy",
+            "properties": {
+                "hidden_in_gui": false,
+                "title": {
+                    "text": "Block"
+                },
+                "icon": "ff:textures/icons/harden_body.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 1,
+                        "power": "ff:hardening"
+                    },
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,8 +1,57 @@
 {
     "name": "Scales",
     "icon": "ff:textures/icons/scales.png",
+    "depends_on": "yha:quirk",
+    "screen": "ff:power/scales",
+    "yha_leveling": {
+        "xp_curve": {
+            "type": "linear",
+            "base": 100,
+            "increase": 25
+        },
+        "points_per_level": 1
+    },
     "persistent_data": true,
     "abilities": {
+        "quirk_info": {
+            "type": "palladium:dummy",
+            "properties": {
+                "title": "Scales",
+                "description": "Your quirk grants the ability to cover yourself in scales for defense or offense.",
+                "icon": "ff:textures/icons/scales.png",
+                "hidden_in_gui": false,
+                "hidden_in_bar": true
+            }
+        },
+        "gui_block": {
+            "type": "palladium:dummy",
+            "properties": {
+                "hidden_in_gui": false,
+                "title": {
+                    "text": "Block"
+                },
+                "icon": "ff:textures/icons/scales_block.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 1,
+                        "power": "ff:scales"
+                    },
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
         "block": {
             "type": "palladium:guard",
             "disable_attacking": true,
@@ -13,7 +62,7 @@
             "properties": {
                 "list_index": 0,
                 "color": "lime",
-                "hidden_in_gui": false,
+                "hidden_in_gui": true,
                 "title": {
                     "text": "Block"
                 },
@@ -35,6 +84,10 @@
                                     "ability": "ff:scales#defensive_scales"
                                 }
                             ]
+                        },
+                        {
+                            "type": "palladium:ability_unlocked",
+                            "ability": "gui_block"
                         }
                     ]
                 },
@@ -49,6 +102,30 @@
                 }
             }
         },
+        "gui_scaleprojectile": {
+            "type": "palladium:dummy",
+            "properties": {
+                "hidden_in_gui": false,
+                "title": {
+                    "text": "Projectile Scale"
+                },
+                "icon": "ff:textures/icons/launch_scale.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
         "scale_projectile": {
             "type": "palladium:blast",
             "beam_renderer": "ff:scale",
@@ -59,7 +136,7 @@
             "properties": {
                 "list_index": 1,
                 "color": "lime",
-                "hidden_in_gui": false,
+                "hidden_in_gui": true,
                 "title": {
                     "text": "Projectile Scale"
                 },
@@ -74,6 +151,31 @@
                     "behaviour": "activation",
                     "time": 0,
                     "cooldown": 12
+                },
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:or",
+                                "conditions": [
+                                    {
+                                        "type": "palladium:ability_enabled",
+                                        "ability": "ff:scales#full_body_scaled"
+                                    },
+                                    {
+                                        "type": "palladium:ability_enabled",
+                                        "ability": "ff:scales#defensive_scales"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "gui_scaleprojectile"
+                            }
+                        ]
+                    }
                 }
             }
         },
@@ -96,15 +198,21 @@
             "state": {
                 "unlocking": {
                     "type": "palladium:conditional",
-                    "conditions": {
-                        "type": "palladium:not",
-                        "conditions": [
-                            {
-                                "type": "palladium:ability_enabled",
-                                "ability": "ff:scales#full_body_scaled"
-                            }
-                        ]
-                    }
+                    "conditions": [
+                        {
+                            "type": "palladium:not",
+                            "conditions": [
+                                {
+                                    "type": "palladium:ability_enabled",
+                                    "ability": "ff:scales#full_body_scaled"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "palladium:ability_unlocked",
+                            "ability": "quirk_info"
+                        }
+                    ]
                 },
                 "enabling": {
                     "type": "palladium:key_bind",
@@ -124,7 +232,6 @@
                 "amount": 1,
                 "operation": "add_value"
             },
-            "particle_type": "minecraft:happy_villager",
             "properties": {
                 "hidden_in_gui": true
             },
@@ -140,13 +247,31 @@
                 }
             }
         },
-        "scale_particles": {
-            "type": "palladium:particles",
-            "emitter": [
-                "ff:right_arm",
-                "ff:left_arm"
-            ],
-            "particle_type": "minecraft:happy_villager",
+        "armed_scales_left": {
+            "type": "yha:body_part_glow",
+            "part": "left_arm",
+            "color": "#53B545",
+            "intensity": 0.5,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": [
+                        {
+                            "type": "palladium:ability_enabled",
+                            "ability": "ff:scales#defensive_scales"
+                        }
+                    ]
+                }
+            }
+        },
+        "armed_scales_right": {
+            "type": "yha:body_part_glow",
+            "part": "right_arm",
+            "color": "#53B545",
+            "intensity": 0.5,
             "properties": {
                 "hidden_in_gui": true
             },
@@ -190,6 +315,10 @@
                                     "ability": "ff:scales#defensive_scales"
                                 }
                             ]
+                        },
+                        {
+                            "type": "palladium:ability_unlocked",
+                            "ability": "quirk_info"
                         }
                     ]
                 },
@@ -204,12 +333,11 @@
                 }
             }
         },
-        "fullbody_scales_particles": {
-            "type": "palladium:particles",
-            "emitter": [
-                "ff:torso"
-            ],
-            "particle_type": "minecraft:happy_villager",
+        "armed_scales__left": {
+            "type": "yha:body_part_glow",
+            "part": "left_arm",
+            "color": "#53B545",
+            "intensity": 0.98,
             "properties": {
                 "hidden_in_gui": true
             },
@@ -225,6 +353,70 @@
                 }
             }
         },
+        "armed_scales__right": {
+            "type": "yha:body_part_glow",
+            "part": "right_arm",
+            "color": "#53B545",
+            "intensity": 0.98,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": [
+                        {
+                            "type": "palladium:ability_enabled",
+                            "ability": "ff:scales#full_body_scaled"
+                        }
+                    ]
+                }
+            }
+        },
+        "armed_scales_torso": {
+            "type": "yha:body_part_glow",
+            "part": "chest",
+            "color": "#53B545",
+            "intensity": 1,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": [
+                        {
+                            "type": "palladium:ability_enabled",
+                            "ability": "ff:scales#full_body_scaled"
+                        }
+                    ]
+                }
+            }
+        },
+        "arms": {
+            "type": "palladium:show_both_arms",
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:or",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_enabled",
+                                "ability": "ff:scales#defensive_scales"
+                            },
+                            {
+                                "type": "palladium:ability_enabled",
+                                "ability": "ff:scales#full_body_scaled"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
         "body_scale_dmg": {
             "type": "palladium:attribute_modifier",
             "modifiers": {
@@ -232,7 +424,6 @@
                 "amount": 3,
                 "operation": "add_value"
             },
-            "particle_type": "minecraft:happy_villager",
             "properties": {
                 "hidden_in_gui": true
             },

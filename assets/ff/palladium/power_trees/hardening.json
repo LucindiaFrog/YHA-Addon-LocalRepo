@@ -1,0 +1,27 @@
+{
+    "grid_size": 50,
+    "auto_connect": true,
+    "nodes": {
+        "quirk_info": [-1.0, 0.0],
+        "harden_body": [-2.75, 0.0],
+        "red_gauntlet": [-1.0, 1.75],
+        "strong_punch": [0.0, 0.0],
+        "punch": [0.0, 0.0],
+        "rush_perspective": [0.0, 0.0],
+        "earth_shatter": [0.75, 0.0],
+        "slam_push": [0.0, 0.0],
+        "slam_swing": [0.0, 0.0],
+        "slam_dmg": [0.0, 0.0],
+        "slam_visual": [0.0, 0.0],
+        "attack": [0.0, 0.0],
+        "block": [-1.0, -1.75],
+        "block_normal": [0.0, 0.0],
+        "block_360": [0.0, 0.0],
+        "passives": [0.0, 0.0],
+        "gui_harden": [0.75, 0.0],
+        "gui_redgauntlet": [-2.75, 0.0],
+        "gui_earthshatter": [-1.0, 1.75],
+        "gui_block": [-1.0, -1.75]
+    },
+    "connections": []
+}

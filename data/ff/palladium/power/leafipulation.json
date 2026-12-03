@@ -1,8 +1,28 @@
 {
     "name": "Leafipulation",
     "icon": "ff:textures/icons/leafipulation.png",
+    "depends_on": "yha:quirk",
+    "screen": "ff:power/leafipulation",
+    "yha_leveling": {
+        "xp_curve": {
+            "type": "linear",
+            "base": 100,
+            "increase": 25
+        },
+        "points_per_level": 1
+    },
     "persistent_data": true,
     "abilities": {
+        "quirk_info": {
+            "type": "palladium:dummy",
+            "properties": {
+                "title": "Leafipulation",
+                "description": "Your quirk grants the ability to manipulate leaves.",
+                "icon": "ff:textures/icons/leafipulation.png",
+                "hidden_in_gui": false,
+                "hidden_in_bar": true
+            }
+        },
         "leaf_throw": {
             "type": "palladium:blast",
             "beam_renderer": "ff:leaf",
@@ -28,6 +48,10 @@
                     "behaviour": "activation",
                     "time": 0,
                     "cooldown": 12
+                },
+                "unlocking": {
+                    "type": "palladium:ability_unlocked",
+                    "ability": "quirk_info"
                 }
             }
         },
@@ -48,6 +72,17 @@
                 "icon": "ff:textures/icons/leafs.png"
             },
             "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 1
+                    },
+                    "conditions": {
+                        "type": "palladium:ability_unlocked",
+                        "ability": "quirk_info"
+                    }
+                },
                 "enabling": {
                     "type": "palladium:key_bind",
                     "key_bind": {

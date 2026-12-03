@@ -2,40 +2,71 @@
     "name": "Steel",
     "icon": "ff:textures/icons/steel.png",
     "persistent_data": true,
+    "depends_on": "yha:quirk",
+    "screen": "ff:power/steel",
+    "yha_leveling": {
+        "xp_curve": {
+            "type": "linear",
+            "base": 100,
+            "increase": 25
+        },
+        "points_per_level": 1
+    },
     "abilities": {
-        "1": {
+        "quirk_info": {
             "type": "palladium:dummy",
             "properties": {
-                "list_index": 0,
-                "color": "white",
+                "title": "Steel",
+                "description": "Your quirk grants the ability to transform your skin into steel.",
+                "icon": "ff:textures/icons/steel.png",
+                "hidden_in_gui": false,
+                "hidden_in_bar": true
+            }
+        },
+        "gui_steelbody": {
+            "type": "palladium:dummy",
+            "properties": {
                 "hidden_in_gui": false,
                 "title": {
-                    "text": ""
+                    "text": "Steel Body"
                 },
-                "icon": "ff:textures/icons/.png"
+                "icon": "ff:textures/icons/steel_body.png"
             },
             "state": {
-                "enabling": {
-                    "type": "palladium:key_bind",
-                    "key_bind": {
-                        "type": "palladium:ability_key"
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 1,
+                        "power": "ff:steel"
                     },
-                    "behaviour": "activation",
-                    "time": 0,
-                    "cooldown": 1
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
                 }
             }
         },
-        "2": {
-            "type": "palladium:dummy",
+        "steel_body": {
+            "type": "palladium:attribute_modifier",
+            "modifiers": {
+                "attribute": "minecraft:armor",
+                "amount": 8,
+                "operation": "add_value"
+            },
             "properties": {
-                "list_index": 1,
+                "list_index": 0,
                 "color": "white",
-                "hidden_in_gui": false,
+                "hidden_in_gui": true,
                 "title": {
-                    "text": ""
+                    "text": "Steel Body"
                 },
-                "icon": "ff:textures/icons/.png"
+                "icon": "ff:textures/icons/steel_body.png"
             },
             "state": {
                 "enabling": {
@@ -43,9 +74,358 @@
                     "key_bind": {
                         "type": "palladium:ability_key"
                     },
-                    "behaviour": "activation",
+                    "behaviour": "toggle",
                     "time": 0,
                     "cooldown": 1
+                },
+                "unlocking": {
+                    "type": "palladium:ability_unlocked",
+                    "ability": "gui_steelbody"
+                }
+            }
+        },
+        "gui_steelrush": {
+            "type": "palladium:dummy",
+            "properties": {
+                "hidden_in_gui": false,
+                "title": {
+                    "text": "Metallic Rushdown"
+                },
+                "icon": "ff:textures/icons/rush.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 1,
+                        "power": "ff:steel"
+                    },
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "steel_rush": {
+            "type": "palladium:action",
+            "action": {
+                "type": "palladium:dash",
+                "velocity_modifier": 1.1
+            },
+            "properties": {
+                "list_index": 1,
+                "color": "white",
+                "hidden_in_gui": true,
+                "title": {
+                    "text": "Metallic Rushdown"
+                },
+                "icon": "ff:textures/icons/rush.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_enabled",
+                                "ability": "ff:steel#steel_body"
+                            },
+                            {
+                                "type": "palladium:on_ground"
+                            },
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "gui_steelrush"
+                            }
+                        ]
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:ability_key"
+                    },
+                    "behaviour": "activation",
+                    "time": 9,
+                    "cooldown": 50
+                }
+            }
+        },
+        "rush_launchup": {
+            "type": "palladium:area_action",
+            "affect_self": false,
+            "action": {
+                "type": "palladium:run_command",
+                "command": "tp @s ~ ~6 ~"
+            },
+            "radius": 4.75,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:steel#steel_rush"
+                    }
+                }
+            }
+        },
+        "rush_perspective": {
+            "type": "palladium:forced_perspective",
+            "perspective": "third_person_back",
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:steel#steel_rush"
+                    }
+                }
+            }
+        },
+        "gui_strongpunch": {
+            "type": "palladium:dummy",
+            "properties": {
+                "hidden_in_gui": false,
+                "title": {
+                    "text": "Strong Punch"
+                },
+                "icon": "ff:textures/icons/strong_punch.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
+                }
+            }
+        },
+        "strong_punch": {
+            "type": "palladium:blast",
+            "beam_renderer": "ff:breeze",
+            "speed": 1,
+            "length": 2,
+            "damage": 4,
+            "max_distance": 4.75,
+            "set_on_fire_ticks": 0,
+            "properties": {
+                "list_index": 2,
+                "color": "white",
+                "hidden_in_gui": true,
+                "title": {
+                    "text": "Strong Punch"
+                },
+                "icon": "ff:textures/icons/strong_punch.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:on_ground"
+                            },
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "gui_strongpunch"
+                            }
+                        ]
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:ability_key"
+                    },
+                    "behaviour": "activation",
+                    "time": 1,
+                    "cooldown": 50
+                }
+            }
+        },
+        "punch": {
+            "type": "palladium:command",
+            "first_tick_commands": [
+                "swing @s mainhand"
+            ],
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:steel#strong_punch"
+                    }
+                }
+            }
+        },
+        "block": {
+            "type": "palladium:dummy",
+            "properties": {
+                "list_index": 3,
+                "color": "light_gray",
+                "hidden_in_gui": true,
+                "title": {
+                    "text": "Block"
+                },
+                "icon": "ff:textures/icons/steel_body.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_enabled",
+                                "ability": "ff:steel#steel_body"
+                            },
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "gui_block"
+                            }
+                        ]
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:key_bind",
+                    "key_bind": {
+                        "type": "palladium:ability_key"
+                    },
+                    "behaviour": "held",
+                    "time": 0,
+                    "cooldown": 2
+                }
+            }
+        },
+        "block_normal": {
+            "type": "palladium:guard",
+            "disable_attacking": true,
+            "guard_threshold": 999,
+            "break_damage": 1,
+            "block_angle": 175,
+            "knockback_strength": 0.6,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:not",
+                        "conditions": [
+                            {
+                                "type": "palladium:sprinting"
+                            }
+                        ]
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:steel#block"
+                    }
+                }
+            }
+        },
+        "block_360": {
+            "type": "palladium:guard",
+            "disable_attacking": true,
+            "guard_threshold": 999,
+            "break_damage": 1,
+            "block_angle": 360,
+            "knockback_strength": 1,
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:sprinting"
+                    }
+                },
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:steel#block"
+                    }
+                }
+            }
+        },
+        "passives": {
+            "type": "palladium:damage_immunity",
+            "properties": {
+                "hidden_in_gui": true
+            },
+            "state": {
+                "enabling": {
+                    "type": "palladium:conditional",
+                    "conditions": {
+                        "type": "palladium:ability_enabled",
+                        "ability": "ff:steel#steel_body"
+                    }
+                }
+            },
+            "damage_types": [
+                "minecraft:arrow",
+                "minecraft:mob_projectile",
+                "minecraft:trident",
+                "minecraft:thrown",
+                "minecraft:freeze"
+            ]
+        },
+        "gui_block": {
+            "type": "palladium:dummy",
+            "properties": {
+                "hidden_in_gui": false,
+                "title": {
+                    "text": "Block"
+                },
+                "icon": "ff:textures/icons/steel_body.png"
+            },
+            "state": {
+                "unlocking": {
+                    "type": "palladium:buyable",
+                    "cost": {
+                        "type": "yha:power_upgrade_point",
+                        "points": 1,
+                        "power": "ff:steel"
+                    },
+                    "conditions": {
+                        "type": "palladium:and",
+                        "conditions": [
+                            {
+                                "type": "palladium:ability_unlocked",
+                                "ability": "quirk_info"
+                            }
+                        ]
+                    }
                 }
             }
         }
